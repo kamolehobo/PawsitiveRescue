@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawsitive Rescue | Adoptable Pets</title>
+    <meta name="description" content="Explore Pawsitive Rescue's adoptable pets. Find your new furry friend and submit an adoption enquiry today.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <img src="_images/logo.png.jpeg" alt="Pawsitive Rescue Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="adoptablepets.html" class="active">Adoptable Pets</a></li>
+                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="blog.html">Blog & Resources</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main>
+        <section class="adoptable-pets">
+            <h1>Adoptable Pets</h1>
+            <input type="text" id="searchPets" placeholder="Search pets by name or breed">
+
+            <div class="pet-cards" id="petContainer">
+                <!-- JS dynamically adds cards -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Follow us on social media:</p>
+        <ul>
+            <li><a href="https://www.instagram.com/pawsitiverescue" target="_blank">Instagram</a></li>
+            <li><a href="https://www.facebook.com/pawsitiverescue" target="_blank">Facebook</a></li>
+            <li><a href="https://twitter.com/pawsitiverescue" target="_blank">Twitter</a></li>
+        </ul>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/scripts.js"></script>
+    <script>
+        const pets = [
+            {name:"Russell", breed:"Jack Russell Terrier", img:"_images/russell.jpg.jpeg"},
+            {name:"Dora", breed:"Golden Retriever", img:"_images/dora.jpg.jpeg"},
+            {name:"Kobe", breed:"Pom", img:"_images/kobe.jpg.jpeg"}
+        ];
+
+        const container = document.getElementById('petContainer');
+        function displayPets(filteredPets) {
+            container.innerHTML = '';
+            filteredPets.forEach(pet => {
+                const card = document.createElement('div');
+                card.classList.add('pet-card');
+                card.innerHTML = `<img src="${pet.img}" alt="${pet.name} - ${pet.breed}"><h3>${pet.name}</h3><p>${pet.breed}</p>`;
+                container.appendChild(card);
+            });
+        }
+
+        displayPets(pets);
+
+        document.getElementById('searchPets').addEventListener('input', e => {
+            const search = e.target.value.toLowerCase();
+            const filtered = pets.filter(p => p.name.toLowerCase().includes(search) || p.breed.toLowerCase().includes(search));
+            displayPets(filtered);
+        });
+    </script>
+</body>
+</html>

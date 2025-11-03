@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawsitive Rescue | Contact</title>
+    <meta name="description" content="Get in touch with Pawsitive Rescue. Submit your queries or messages regarding adoptions, volunteering, or support.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <img src="_images/logo.png.jpeg" alt="Pawsitive Rescue Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="adoptablepets.html">Adoptable Pets</a></li>
+                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="blog.html">Blog & Resources</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main -->
+    <main>
+        <section class="contact">
+            <h1>Contact Us</h1>
+            <form id="contactForm">
+                <label for="cName">Full Name</label>
+                <input type="text" id="cName" name="cName" required>
+
+                <label for="cEmail">Email</label>
+                <input type="email" id="cEmail" name="cEmail" required>
+
+                <label for="cSubject">Subject</label>
+                <input type="text" id="cSubject" name="cSubject" required>
+
+                <label for="cMessage">Message</label>
+                <textarea id="cMessage" name="cMessage" rows="5" required></textarea>
+
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Follow us on social media:</p>
+        <ul>
+            <li><a href="https://www.instagram.com/pawsitiverescue" target="_blank">Instagram</a></li>
+            <li><a href="https://www.facebook.com/pawsitiverescue" target="_blank">Facebook</a></li>
+            <li><a href="https://twitter.com/pawsitiverescue" target="_blank">Twitter</a></li>
+        </ul>
+    </footer>
+
+    <script src="js/formValidation.js"></script>
+</body>
+</html>
